@@ -1,4 +1,4 @@
-# Day 1: Isolated Lab Setup & Remote Code Execution (vsftpd 2.3.4)
+# Day 2: Isolated Lab Setup & Remote Code Execution (vsftpd 2.3.4)
 
 ## 🎯 Objective
 To establish a secure, air-gapped virtual testing environment and successfully execute a remote code execution (RCE) attack against a vulnerable target to understand backdoor mechanics.
