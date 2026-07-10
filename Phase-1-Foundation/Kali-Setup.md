@@ -1,127 +1,270 @@
-# 🛡️ Phase 1: Attacker Base Setup (Kali Linux)
+# 🛡️ Phase 1 – Attacker Base Setup (Kali Linux)
 
-## 📌 Overview
-This document outlines the deployment, configuration, and troubleshooting of the primary attacker machine (Kali Linux) on a Type-2 Hypervisor (Oracle VirtualBox). The objective is to establish a stable, optimized, and fully updated environment for reconnaissance, exploitation, and cybersecurity lab management.
-
----
-
-## 💻 Host & Hypervisor Specifications
-
-- **Host System:** Windows OS (HP Omen)
-- **Hypervisor:** Oracle VirtualBox (Latest Version)
-- **Extension Pack:** Installed for enhanced hardware compatibility, USB support, and advanced virtualization features.
+A complete documentation of the deployment and configuration of the **Kali Linux attacker machine** used for the Cybersecurity Homelab. This machine serves as the primary offensive workstation for reconnaissance, enumeration, exploitation, privilege escalation, and post-exploitation activities.
 
 ---
 
-## ⚙️ Virtual Machine (VM) Configuration
+## 📋 Project Information
 
-- **Hostname:** `kali`
-- **Operating System:** Kali Linux (Debian 64-bit)
-- **CPU Allocation:** 4 Virtual Cores
-- **RAM Allocation:** 4096 MB (4 GB)
-- **Storage:** 60 GB VDI (Dynamically Allocated)
-
----
-
-## 💿 Installation Log
-
-1. Attached the Kali Linux AMD64 Installer ISO to the virtual machine.
-2. **Crucial Step:** Explicitly bypassed VirtualBox's **"Unattended Installation"** to maintain full manual control over the installation process, packages, and environment configuration.
-3. Booted into **Graphical Install**.
-4. **Partitioning:** Guided → Use Entire Disk → All Files in One Partition.
-5. **Environment Setup:** Selected the **XFCE Desktop Environment** (lightweight and resource-efficient) along with Kali's default offensive security toolset.
-6. Installed the **GRUB Bootloader** on `/dev/sda`.
-7. Successfully completed the installation and rebooted into Kali Linux.
+| Item | Details |
+|------|---------|
+| Operating System | Kali Linux (Latest) |
+| Host Machine | HP Omen (Windows) |
+| Hypervisor | Oracle VirtualBox |
+| VM Role | Primary Attacker Machine |
+| Desktop Environment | XFCE |
+| Status | ✅ Fully Operational |
 
 ---
 
-## 🛠️ Troubleshooting: Display Scaling Issue
+# 🖥️ Host Environment
 
-### **Issue**
+- **Host OS:** Windows
+- **Laptop:** HP Omen
+- **Hypervisor:** Oracle VirtualBox (Latest)
+- **Extension Pack:** Installed
 
-After installation, the VM display failed to scale properly in full-screen mode, leaving large black borders around the desktop.
-
-### **Root Cause**
-
-The default **VMSVGA** graphics controller was incompatible with the XFCE desktop rendering in this VirtualBox configuration.
-
-### **Resolution**
-
-1. Gracefully powered off the virtual machine.
-2. Opened **VirtualBox → Settings → Display**.
-3. Increased **Video Memory** to **128 MB**.
-4. Changed the **Graphics Controller** from **VMSVGA** to **VBoxVGA**.
-5. Restarted the VM.
-
-**Status:** Full-screen scaling restored successfully.
+The VirtualBox Extension Pack was installed to enable advanced virtualization features including improved hardware compatibility, USB support, and enhanced VM functionality.
 
 ---
 
-## 🩸 Post-Installation Operations
+# ⚙️ Virtual Machine Configuration
 
-### System Update & Upgrade
+| Component | Configuration |
+|-----------|---------------|
+| Hostname | kali |
+| Operating System | Kali Linux (Debian 64-bit) |
+| CPU | 4 Virtual Cores |
+| RAM | 4096 MB |
+| Storage | 60 GB Dynamic VDI |
+| Network | VirtualBox Adapter |
 
-Updated the system to install the latest security patches and offensive security tools.
+The VM resources were chosen to provide a balance between offensive tool performance and efficient host resource utilization.
 
-```bash
-sudo apt update && sudo apt full-upgrade -y
+---
+
+# 💿 Installation Process
+
+The Kali Linux AMD64 Installer ISO was attached to the virtual machine.
+
+During setup, VirtualBox prompted for an **Unattended Installation**.
+
+This option was intentionally skipped to retain complete control over:
+
+- User configuration
+- Installed packages
+- Desktop environment
+- Offensive toolkit
+- System configuration
+
+Installation steps included:
+
+1. Booted from Kali Installer ISO
+2. Selected **Graphical Install**
+3. Configured language and keyboard
+4. Created local user account
+5. Selected:
+
+   - XFCE Desktop
+   - Default Kali Toolset
+
+6. Partitioned disk
+
+```
+Guided
+Use Entire Disk
+Single Partition
 ```
 
-### System Cleanup
+7. Installed GRUB Bootloader on:
 
-Removed unnecessary packages to optimize storage.
+```
+/dev/sda
+```
+
+Installation completed successfully.
+
+---
+
+# 🛠️ Post Installation
+
+Immediately after installation, the system was updated to ensure the latest security patches and offensive tools were available.
+
+## Update Packages
+
+```bash
+sudo apt update
+```
+
+## Upgrade System
+
+```bash
+sudo apt full-upgrade -y
+```
+
+## Remove Unused Packages
 
 ```bash
 sudo apt autoremove -y
 ```
 
+This ensured the attacker machine was fully updated and optimized before beginning offensive operations.
+
 ---
 
-## 🎯 Network Validation & Reconnaissance Test (First Blood)
+# 🩸 Display Scaling Issue
 
-### Objective
+## Problem
 
-Validate:
+After installation, VirtualBox failed to display Kali Linux in full-screen mode.
+
+Symptoms included:
+
+- Large black borders
+- Improper screen scaling
+- Reduced workspace
+
+---
+
+## Root Cause
+
+The issue originated from the default VirtualBox graphics controller (**VMSVGA**) being incompatible with the XFCE desktop rendering in this environment.
+
+---
+
+## Resolution
+
+The VM was powered off.
+
+The following changes were made:
+
+```
+VirtualBox
+    → Settings
+        → Display
+```
+
+Configuration:
+
+| Setting | Value |
+|---------|-------|
+| Video Memory | 128 MB |
+| Graphics Controller | VBoxVGA |
+
+After rebooting:
+
+- Full-screen mode worked correctly
+- Display scaling was restored
+- XFCE rendered properly
+
+---
+
+# 🌐 Network Validation
+
+Before beginning penetration testing, the networking stack was validated.
+
+The objective was to verify:
 
 - Internet connectivity
 - DNS resolution
-- Internal VM networking
-- Offensive tool functionality
+- Nmap functionality
+- Routing
 
-### Execution
+---
 
-Performed a baseline TCP scan against Nmap's official testing server.
+## Test Command
 
 ```bash
 nmap scanme.nmap.org
 ```
 
-### Results
+---
 
-Successfully resolved the target IP:
+## Results
+
+The scan successfully resolved:
 
 ```
 45.33.32.156
 ```
 
-Open ports discovered:
+Detected open ports:
 
-- **22/tcp** – SSH
-- **80/tcp** – HTTP
-- **31337/tcp** – Elite (Nmap Test Service)
+| Port | Service |
+|------|---------|
+| 22/tcp | SSH |
+| 80/tcp | HTTP |
+| 31337/tcp | Elite (Nmap Test Service) |
 
-### Status
+The successful scan confirmed:
 
-✅ Network routing verified.
-
-✅ DNS resolution functioning correctly.
-
-✅ Nmap operational.
-
-✅ Attacker machine fully configured and ready for offensive security operations.
+- DNS functioning correctly
+- Network routing operational
+- Nmap installed and functioning
+- Internet access available
 
 ---
 
-## ✅ Phase 1 Completion
+# ✅ Current Status
 
-The Kali Linux attacker machine has been successfully deployed, configured, optimized, and validated. The environment is now fully operational and ready for subsequent phases of the cybersecurity homelab, including reconnaissance, vulnerability assessment, exploitation, privilege escalation, and post-exploitation activities.
+| Component | Status |
+|-----------|--------|
+| Kali Installation | ✅ Complete |
+| XFCE Desktop | ✅ Working |
+| Full Screen Display | ✅ Fixed |
+| VirtualBox Configuration | ✅ Optimized |
+| System Updates | ✅ Complete |
+| Offensive Toolset | ✅ Installed |
+| Network Connectivity | ✅ Verified |
+| Nmap Validation | ✅ Successful |
+
+---
+
+# 🎯 Purpose
+
+This attacker machine will be used throughout the homelab for:
+
+- Information Gathering
+- Reconnaissance
+- Enumeration
+- Vulnerability Assessment
+- Exploitation
+- Privilege Escalation
+- Web Application Testing
+- Password Attacks
+- Wireless Security Testing
+- Active Directory Labs
+- Capture The Flag (CTF) Challenges
+- Malware Analysis
+- Post Exploitation
+- Red Team Simulations
+
+---
+
+# 📚 Repository Structure
+
+```
+Phase-1-Attacker-Setup/
+│
+├── README.md
+├── screenshots/
+│   ├── vm-settings.png
+│   ├── kali-desktop.png
+│   ├── system-update.png
+│   ├── fullscreen-fix.png
+│   └── nmap-scan.png
+│
+└── notes/
+    └── setup-notes.md
+```
+
+---
+
+## 🏁 Conclusion
+
+The Kali Linux attacker workstation has been successfully deployed, configured, updated, and validated. The environment is now fully operational and ready for future cybersecurity lab exercises, penetration testing, and offensive security workflows.
+
+---
+**Author:** Swarnim Kumar  
+**Project:** Cybersecurity Homelab Documentation  
+**Phase:** 1 – Attacker Base Setup (Kali Linux)
