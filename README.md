@@ -10,7 +10,7 @@ This repository documents the architecture, deployment, and operational logs of 
    * **Location:** Bhubaneswar (Local Device)
    * **Connection Protocol:** Tailscale Mesh VPN
 2. **Server & Target Environment (Bare-Metal Proxmox VE)**
-   * **Hypervisor:** Proxmox VE running on server "Omen" (Faridabad)
+   * **Hypervisor:** Proxmox VE running on server "Dell" (Faridabad)
    * **Attacker Machine:** Kali Linux VM (ID: 105)
    * **Target Machine:** Metasploitable 2 VM (ID: 106, IP: `192.168.29.204`)
 
@@ -47,7 +47,7 @@ Enterprise-Cybersec-HomeLab/
 ```text
 Bhubaneswar (Local Workstation) 
     ↳ Tailscale Mesh VPN 
-        ↳ Proxmox VE Hypervisor ("Omen" - Faridabad)
+        ↳ Proxmox VE Hypervisor ("Dell" - Faridabad)
             ↳ Kali Linux VM (ID: 105) 
                 ↳ Recon & Exploit (vsftpd 2.3.4) 
                     ↳ Metasploitable 2 ROOT Access (IP: 192.168.29.204)
